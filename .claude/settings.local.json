@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx:*)",
+      "Bash(mkdir -p /tmp/nextjs-init)",
+      "Read(//tmp/**)",
+      "Bash(cd:*)",
+      "Bash(rsync:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl:*)",
+      "Bash(grep:*)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(npm --prefix /home/dhruv/pier215 run dev)",
+      "Skill(update-config)",
+      "Bash(claude mcp:*)",
+      "mcp__magic__21st_magic_component_inspiration",
+      "Bash(xargs kill:*)",
+      "Bash(fuser:*)",
+      "Bash(gh repo:*)",
+      "Bash(sudo dd:*)",
+      "Bash(dpkg --print-architecture)",
+      "Bash(echo \"deb [arch=$\\(dpkg --print-architecture\\) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\")",
+      "Bash(sudo tee:*)",
+      "Bash(sudo apt:*)",
+      "Bash(git remote:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)"
+    ]
+  }
+}

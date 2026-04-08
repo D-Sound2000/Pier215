@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #0a0a0b;
+    --card: #ffffff;
+    --card-foreground: #0a0a0b;
+    --popover: #ffffff;
+    --popover-foreground: #0a0a0b;
+    --primary: #0a0a0b;
+    --primary-foreground: #f0ede8;
+    --secondary: #f4f4f5;
+    --secondary-foreground: #0a0a0b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
+    --accent: #f4f4f5;
+    --accent-foreground: #0a0a0b;
+    --destructive: #ef4444;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: #a1a1aa;
+    --radius: 0.625rem;
+
+    /* Pier 215 Design Tokens */
+    --pier-bg: #0a0a0b;
+    --pier-surface: #111114;
+    --pier-surface-elevated: #18181d;
+    --pier-gold: #c9a84c;
+    --pier-gold-light: #e8c97a;
+    --pier-gold-muted: #7a5f2a;
+    --pier-text-primary: #f0ede8;
+    --pier-text-secondary: #9b9690;
+    --pier-border: rgba(201, 168, 76, 0.15);
+  }
+
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--pier-bg);
+    color: var(--pier-text-primary);
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--pier-gold-muted);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--pier-gold);
+  }
+}
+
+/* ── Animated radial pulse background ── */
+@keyframes gold-pulse {
+  0%, 100% {
+    opacity: 0.03;
+  }
+  50% {
+    opacity: 0.06;
+  }
+}
+
+.pier-bg-pulse::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 50%, #c9a84c 0%, transparent 70%);
+  animation: gold-pulse 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scroll fade-in animation ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease forwards;
+}
+
+
+/* ── Gold ornamental divider ── */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  color: rgba(201, 168, 76, 0.4);
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.4));
+}
+
+.gold-divider::after {
+  background: linear-gradient(to left, transparent, rgba(201, 168, 76, 0.4));
+}
+
+/* ── Reviews ticker ── */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Gallery scroll snap ── */
+.gallery-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* ── Dual auto-scroll marquee (gallery & reviews) ── */
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes scroll-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-track-left {
+  animation: scroll-left 48s linear infinite;
+  will-change: transform;
+}
+.marquee-track-right {
+  animation: scroll-right 52s linear infinite;
+  will-change: transform;
+}
+.marquee-track-left:hover,
+.marquee-track-right:hover {
+  animation-play-state: paused;
+}
+
+/* ── Float animation for hero dish cards ── */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(var(--card-rot, 0deg)); }
+  50%       { transform: translateY(-12px) rotate(var(--card-rot, 0deg)); }
+}
+.float-card {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+.float-card-delayed {
+  animation: float-gentle 5.8s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+
+/* ── Gold shimmer text ── */
+@keyframes shimmer-sweep {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+.gold-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #c9a84c 0%,
+    #c9a84c 30%,
+    #f5e29a 48%,
+    #fffbe0 50%,
+    #f5e29a 52%,
+    #c9a84c 70%,
+    #c9a84c 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 6s linear infinite;
+}
+
+/* ── Stagger reveal for grid/column children ── */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stagger-reveal .stagger-item {
+  opacity: 0;
+}
+.stagger-reveal.revealed .stagger-item {
+  animation: stagger-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.stagger-reveal.revealed .stagger-item:nth-child(1)  { animation-delay:   0ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(2)  { animation-delay: 100ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(3)  { animation-delay: 200ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(4)  { animation-delay: 300ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(5)  { animation-delay: 400ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(6)  { animation-delay: 500ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(7)  { animation-delay: 600ms; }
+.stagger-reveal.revealed .stagger-item:nth-child(8)  { animation-delay: 700ms; }
+
+/* ── Ambient orb pulse ── */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  33%       { transform: translate(20px, -15px) scale(1.06); opacity: 0.5; }
+  66%       { transform: translate(-15px, 10px) scale(0.97); opacity: 0.3; }
+}
+@keyframes orb-drift-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+  50%       { transform: translate(-25px, 20px) scale(1.08); opacity: 0.35; }
+}
+.hero-orb-1 { animation: orb-drift 12s ease-in-out infinite; }
+.hero-orb-2 { animation: orb-drift 16s ease-in-out infinite; animation-delay: -5s; }
+.hero-orb-3 { animation: orb-drift-slow 20s ease-in-out infinite; animation-delay: -10s; }
+
+/* ── Slide-up-fade for stat numbers ── */
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stat-reveal {
+  opacity: 0;
+}
+.stat-reveal.revealed {
+  animation: slide-up-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Hover lift card ── */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 168, 76, 0.3);
+}
+
+/* ── Shimmer border on order cards ── */
+@keyframes border-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(201,168,76,0.1), 0 0 16px rgba(201,168,76,0); }
+  50%       { box-shadow: 0 0 0 1px rgba(201,168,76,0.5), 0 0 32px rgba(201,168,76,0.15); }
+}
+.order-card-active {
+  animation: border-glow 2.5s ease-in-out infinite;
+}
